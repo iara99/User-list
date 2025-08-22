@@ -1,0 +1,38 @@
+<section>
+    @if(userService.usersLoading()){
+        <div class="text-center bg-white py-10 min-h-[715px]">
+            Buscando usuarios...
+        </div>
+    }@else {
+        <p-table  #dt [value]="filteredUsers()"  [paginator]="true"
+        [rows]="10" [tableStyle]="{ 'min-width': '50rem' }">
+            <ng-template #caption>
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xl font-semibold text-neutral-800 mb-4">Lista de usuarios</h3>
+                    <p-iconfield>
+                        <p-inputicon class="pi pi-search" />
+                        <input type="text" pInputText placeholder="Buscar usuario" #txtSearch (input)="searchUser(txtSearch.value)"/>
+                    </p-iconfield>
+                </div>
+            </ng-template>
+            <ng-template #header>
+                <tr>
+                    <th style="width:20%">Nombre</th>
+                    <th style="width:20%">Usuario</th>
+                    <th style="width:20%">Email</th>
+                    <th style="width:20%">Teléfono</th>
+                    <th style="width:20%"></th>
+                </tr>
+            </ng-template>
+            <ng-template #body let-user>
+                <tr>
+                    <td>{{ user.name }}</td>
+                    <td>{{ user.username }}</td>
+                    <td>{{ user.email }}</td>
+                    <td>{{ user.phone }}</td>
+                    <td><p-button label="Ver datos" icon="pi pi-user" severity="info" (click)="viewDetail(user.id)" /></td>
+                </tr>
+            </ng-template>
+        </p-table>
+    }
+</section>

@@ -1,0 +1,22 @@
+@if(userDetail()){
+<section class="w-full bg-white min-h-[50px] rounded-md mb-10 p-5">
+    <div class="flex justify-between">  
+        <h3 class="text-xl font-semibold text-neutral-800">Detalles de usuario</h3>
+        <p-button (click)="removeSelect()" icon="pi pi-times" [rounded]="true" [text]="true" severity="secondary" />
+    </div>
+    <div class="mt-5">
+        <div class="grid grid-cols-3 gap-4">
+            @for(detail of detailsArray; track detail.key){
+                @if(getValue(userDetail(), detail.value)){
+                    <div>
+                        <p class="text-neutral-500">{{detail.key}}:</p>
+                        <p class="text-neutral-800 font-medium"> {{ getValue(userDetail(), detail.value) }}</p>
+                    </div>
+                }
+            }
+        </div>
+    </div>
+</section>
+}
+
+<app-user-list-component (selectedUser)="viewDetail($event)"></app-user-list-component>
